@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "name": "Apple Watch Series 4",
+    "price": 120.0,
+    "rating": 4,
+    "reviews": 131,
+    "image": "/images/apple-watch.png"
+  },
+  {
+    "id": 2,
+    "name": "Apple Watch Series 4",
+    "price": 120.0,
+    "rating": 4,
+    "reviews": 131,
+    "image": "/images/apple-watch.png"
+  },
+  {
+    "id": 3,
+    "name": "Apple Watch Series 4",
+    "price": 120.0,
+    "rating": 4,
+    "reviews": 131,
+    "image": "/images/apple-watch.png"
+  }
+]

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Suneetha | Web Developer Portfolio</title>
+
+<style>
+  :root {
+    --primary: #1a2a6c;
+    --secondary: #b21f1f;
+    --accent: #fdbb2d;
+    --text-dark: #1e1e2f;
+    --text-light: #ffffff;
+    --bg-light: #f5f6fa;
+    --bg-dark: #1a1a2e;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--bg-light);
+    color: var(--text-dark);
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    color: var(--text-light);
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+  }
+
+  header h1 {
+    font-size: 1.6em;
+    letter-spacing: 1px;
+  }
+
+  nav a {
+    color: var(--text-light);
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 500;
+    transition: 0.3s;
+  }
+
+  nav a:hover {
+    color: var(--accent);
+  }
+
+  /* HERO SECTION */
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 80px 10%;
+    background: 
+      linear-gradient(rgba(26, 42, 108, 0.7), rgba(178, 31, 31, 0.7)),
+      url('https://images.unsplash.com/photo-1526378722440-729d6ce0b56a?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    color: var(--text-light);
+  }
+
+  .hero-content {
+    flex: 1 1 500px;
+    text-align: left;
+    animation: slideIn 1s ease;
+  }
+
+  .hero-content h2 {
+    font-size: 2.5em;
+    color: #fff;
+  }
+
+  .hero-content h3 {
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 15px;
+  }
+
+  .hero-content p {
+    line-height: 1.6;
+    font-size: 1.1em;
+    margin-bottom: 20px;
+    max-width: 600px;
+  }
+
+  .hero-content button {
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    margin-right: 10px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: 0.3s;
+  }
+
+  .hero-content button:hover {
+    background: linear-gradient(90deg, var(--secondary), var(--primary));
+    transform: scale(1.05);
+  }
+
+  .hero-badge {
+    flex: 0 0 200px;
+    height: 200px;
+    width: 200px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 3px solid rgba(255,255,255,0.5);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4em;
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 0 25px rgba(0,0,0,0.3);
+    animation: fadeIn 1.5s ease;
+  }
+
+  @keyframes slideIn {
+    from { transform: translateX(-40px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* OTHER SECTIONS */
+  section {
+    padding: 70px 10%;
+  }
+
+  #about h2, #projects h2 {
+    font-size: 2em;
+    color: var(--primary);
+    margin-bottom: 20px;
+  }
+
+  #about p {
+    line-height: 1.7;
+    max-width: 700px;
+  }
+
+  #skills {
+    background: var(--bg-dark);
+    color: var(--text-light);
+  }
+
+  #skills h2 {
+    text-align: center;
+    font-size: 2em;
+    margin-bottom: 40px;
+  }
+
+  .skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .skill {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px 25px;
+    border-radius: 12px;
+    font-weight: 500;
+    transition: 0.3s;
+  }
+
+  .skill:hover {
+    background: var(--accent);
+    color: var(--text-dark);
+    transform: translateY(-5px);
+  }
+
+  #projects {
+    background: #eef2f3;
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+  }
+
+  .project {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    padding: 20px;
+    transition: 0.3s;
+  }
+
+  .project:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+  }
+
+  #contact {
+    background: var(--bg-dark);
+    color: var(--text-light);
+  }
+
+  #contact h2 {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .contact-info {
+    text-align: center;
+    font-size: 1.1em;
+    line-height: 2;
+  }
+
+  footer {
+    text-align: center;
+    background: #0f172a;
+    color: #ccc;
+    padding: 15px;
+    font-size: 0.9em;
+  }
+
+  @media (max-width: 768px) {
+    .hero {
+      flex-direction: column;
+      text-align: center;
+    }
+    .hero-badge {
+      margin-top: 25px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>G. Suneetha</h1>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-content">
+    <h2>Hello, I'm Suneetha 👋</h2>
+    <h3>Web Developer & Relief Mission Foundation Intern</h3>
+    <p>
+      I create responsive, efficient, and elegant web applications that combine functionality with design.
+    </p>
+    <button onclick="downloadResume()">📄 Resume</button>
+    <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">📬 Contact</button>
+  </div>
+  <div class="hero-badge">GS</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>About Me</h2>
+  <p>
+    I'm <strong>G. Suneetha</strong>, a web developer passionate about creating user-centered, functional websites.
+    Currently interning at <strong>Relief Mission Foundation</strong>, I focus on building solutions that make a positive impact.
+  </p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2>Technical Skills</h2>
+  <div class="skill-list">
+    <div class="skill">Python</div>
+    <div class="skill">HTML</div>
+    <div class="skill">CSS</div>
+    <div class="skill">JavaScript</div>
+    <div class="skill">Django</div>
+    <div class="skill">Node.js</div>
+    <div class="skill">MySQL</div>
+    <div class="skill">Java</div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2>My Projects</h2>
+  <div class="project-grid">
+    <div class="project">
+      <h3>Smart File Organizer</h3>
+      <p>Python app that automatically organizes files into folders based on type, improving productivity.</p>
+    </div>
+    <div class="project">
+      <h3>AI Chatbot</h3>
+      <p>Flask-based chatbot using OpenAI API to handle smart and dynamic conversations.</p>
+    </div>
+    <div class="project">
+      <h3>Tic Tac Toe (AI)</h3>
+      <p>Interactive web-based Tic Tac Toe game using JavaScript with an AI opponent.</p>
+    </div>
+  </div>
+  <button onclick="volunteer()">🤝 Volunteer With Me</button>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contact Me</h2>
+  <div class="contact-info">
+    📧 <strong>Email:</strong> godisuneetha9381@gmail.com<br>
+    📱 <strong>Phone:</strong> +91 6281683535<br>
+    🔗 <strong>LinkedIn:</strong> 
+    <a href="https://www.linkedin.com/in/suneetha-godi-a778602b4" target="_blank" style="color:#fdbb2d;">View Profile</a>
+  </div>
+</section>
+
+<footer>
+  © 2025 G. Suneetha | Relief Mission Foundation Internship
+</footer>
+
+<script>
+function volunteer() {
+  alert("Thank you for showing interest! Please contact via email to join as a volunteer.");
+}
+
+function downloadResume() {
+  const text = `
+G. Suneetha
+Web Developer | Relief Mission Foundation Intern
+
+Education:
+• B.Tech - Computer Science (JNTU Anantapur)
+• Intermediate - Vignan Junior College
+
+Skills:
+Python, HTML, CSS, JavaScript, Django, Node.js, MySQL, Java
+
+Contact:
+Email: godisuneetha9381@gmail.com
+Phone: +91 6281683535
+LinkedIn: https://www.linkedin.com/in/suneetha-godi-a778602b4
+  `;
+  const blob = new Blob([text], { type: 'text/plain' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Suneetha_Resume.txt';
+  a.click();
+}
+</script>
+
+</body>
+</html>

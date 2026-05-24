@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stopwatch Web App</title>
+<style>
+    * {
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #2b5876, #4e4376);
+        color: white;
+    }
+
+    h1 {
+        margin-bottom: 20px;
+        font-size: 2.2rem;
+        letter-spacing: 1px;
+        text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    }
+
+    .stopwatch {
+        background: rgba(255, 255, 255, 0.12);
+        padding: 40px 60px;
+        border-radius: 25px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+        text-align: center;
+        backdrop-filter: blur(10px);
+    }
+
+    #time {
+        font-size: 3.5rem;
+        font-weight: 600;
+        margin: 20px 0;
+        color: #00ffcc;
+        text-shadow: 0 0 15px #00ffcc;
+    }
+
+    .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 15px;
+        flex-wrap: wrap;
+    }
+
+    button {
+        border: none;
+        padding: 12px 25px;
+        font-size: 1rem;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.3s ease;
+        color: white;
+        font-weight: 500;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 15px rgba(255,255,255,0.4);
+    }
+
+    .start { background: linear-gradient(45deg, #00b09b, #96c93d); }
+    .pause { background: linear-gradient(45deg, #ff8008, #ffc837); }
+    .reset { background: linear-gradient(45deg, #ff416c, #ff4b2b); }
+    .lap { background: linear-gradient(45deg, #36d1dc, #5b86e5); }
+
+    ul {
+        list-style: none;
+        padding: 0;
+        margin-top: 25px;
+        max-height: 150px;
+        overflow-y: auto;
+        scrollbar-width: thin;
+    }
+
+    li {
+        background: rgba(255, 255, 255, 0.15);
+        margin: 5px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        font-size: 1rem;
+        text-align: center;
+    }
+
+    footer {
+        margin-top: 25px;
+        font-size: 0.9rem;
+        opacity: 0.8;
+    }
+</style>
+</head>
+<body>
+
+<h1>Stopwatch Web Application</h1>
+
+<div class="stopwatch">
+    <div id="time">00:00:00</div>
+    <div class="buttons">
+        <button class="start" id="start">Start</button>
+        <button class="pause" id="pause">Pause</button>
+        <button class="reset" id="reset">Reset</button>
+        <button class="lap" id="lap">Lap</button>
+    </div>
+    <ul id="laps"></ul>
+</div>
+
+<footer>Created for Relief Mission Foundation Internship</footer>
+
+<script>
+    let startTime, updatedTime, difference = 0;
+    let timerInterval;
+    let running = false;
+    const display = document.getElementById('time');
+    const laps = document.getElementById('laps');
+
+    function updateTime() {
+        updatedTime = new Date().getTime();
+        difference = updatedTime - startTime;
+        let hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+        let minutes = Math.floor((difference / (1000 * 60)) % 60);
+        let seconds = Math.floor((difference / 1000) % 60);
+        hours = (hours < 10) ? "0" + hours : hours;
+        minutes = (minutes < 10) ? "0" + minutes : minutes;
+        seconds = (seconds < 10) ? "0" + seconds : seconds;
+        display.innerHTML = `${hours}:${minutes}:${seconds}`;
+    }
+
+    document.getElementById('start').onclick = () => {
+        if (!running) {
+            startTime = new Date().getTime() - difference;
+            timerInterval = setInterval(updateTime, 1000);
+            running = true;
+        }
+    };
+
+    document.getElementById('pause').onclick = () => {
+        if (running) {
+            clearInterval(timerInterval);
+            running = false;
+        }
+    };
+
+    document.getElementById('reset').onclick = () => {
+        clearInterval(timerInterval);
+        running = false;
+        difference = 0;
+        display.innerHTML = "00:00:00";
+        laps.innerHTML = "";
+    };
+
+    document.getElementById('lap').onclick = () => {
+        if (running) {
+            const li = document.createElement('li');
+            li.textContent = `Lap ${laps.children.length + 1}: ${display.textContent}`;
+            laps.appendChild(li);
+        }
+    };
+</script>
+</body>
+</html>

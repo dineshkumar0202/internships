@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Relief Mission NGO - Hope & Help</title>
+  <meta name="description" content="Relief-focused NGO website template with Tailwind CSS, dark/light theme toggle, and subtle animations." />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#ecfdf3',
+              100: '#d1fae1',
+              500: '#16a34a',
+              600: '#15803d',
+              700: '#166534',
+            },
+            accent: {
+              500: '#0f766e',
+              600: '#115e59'
+            }
+          },
+          boxShadow: {
+            soft: '0 18px 45px rgba(15,23,42,0.18)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom animations (in addition to Tailwind utilities) */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-gradient {
+      background: radial-gradient(circle at top left, rgba(34,197,94,0.18), transparent 60%),
+                  radial-gradient(circle at bottom right, rgba(56,189,248,0.18), transparent 60%);
+    }
+
+    .glass {
+      backdrop-filter: blur(16px);
+      background: linear-gradient(135deg, rgba(15,23,42,0.85), rgba(15,23,42,0.75));
+      border: 1px solid rgba(148,163,184,0.5);
+    }
+
+    /* Hide scrollbar for horizontal stats strip */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
+  <!-- Floating Theme Toggle -->
+  <button
+    id="themeToggleFab"
+    class="fixed z-40 bottom-5 right-5 md:bottom-8 md:right-8 rounded-full shadow-soft bg-slate-900 text-slate-50 dark:bg-amber-400 dark:text-slate-900 p-3 md:p-4 flex items-center justify-center hover:scale-105 active:scale-95 transition-transform duration-150"
+    aria-label="Toggle dark and light theme">
+    <svg id="themeIconSun" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 md:w-6 md:h-6 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2m0 16v2m10-10h-2M4 12H2m15.364-7.364L16.95 5.05M7.05 16.95l-1.414 1.414m12.728 0L16.95 16.95M7.05 7.05 5.636 5.636" />
+    </svg>
+    <svg id="themeIconMoon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 md:w-6 md:h-6 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+      <path d="M21 12.79A9 9 0 0 1 12.21 3 7 7 0 1 0 21 12.79z" />
+    </svg>
+  </button>
+
+  <!-- Page wrapper -->
+  <div class="min-h-screen flex flex-col">
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-30 border-b border-slate-200/60 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/85 backdrop-blur">
+      <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+        <a href="#top" class="flex items-center gap-2 group">
+          <div class="w-9 h-9 rounded-xl bg-primary-600 text-white flex items-center justify-center font-bold text-lg shadow-soft group-hover:scale-105 transition-transform">
+            RM
+          </div>
+          <div class="leading-tight">
+            <p class="font-semibold text-sm sm:text-base tracking-tight">Relief Mission Foundation</p>
+            <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">Hope • Relief • Dignity</p>
+          </div>
+        </a>
+
+        <button id="mobileNavToggle" class="md:hidden inline-flex items-center justify-center rounded-lg p-2 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Toggle navigation">
+          <svg id="iconMenu" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="iconClose" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+
+        <div id="desktopNav" class="hidden md:flex items-center gap-8 text-sm">
+          <a href="#about" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">About</a>
+          <a href="#programs" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Programs</a>
+          <a href="#impact" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Impact</a>
+          <a href="#volunteer" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Volunteer</a>
+          <a href="#contact" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Contact</a>
+          <a href="#donate" class="inline-flex items-center rounded-full bg-primary-600 text-white px-4 py-1.5 font-medium shadow-soft hover:bg-primary-700 active:scale-95 transition-all">
+            Donate
+          </a>
+        </div>
+      </nav>
+
+      <!-- Mobile nav -->
+      <div id="mobileNav" class="md:hidden max-h-0 overflow-hidden transition-all duration-300 bg-white/95 dark:bg-slate-950/95 border-t border-slate-200/60 dark:border-slate-800/80">
+        <div class="px-4 py-4 space-y-2 text-sm">
+          <a href="#about" class="block py-1.5">About</a>
+          <a href="#programs" class="block py-1.5">Programs</a>
+          <a href="#impact" class="block py-1.5">Impact</a>
+          <a href="#volunteer" class="block py-1.5">Volunteer</a>
+          <a href="#contact" class="block py-1.5">Contact</a>
+          <a href="#donate" class="inline-flex mt-2 items-center rounded-full bg-primary-600 text-white px-4 py-2 font-medium shadow-soft">
+            Donate
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <main id="top" class="flex-1">
+      <section class="relative overflow-hidden">
+        <div class="hero-gradient absolute inset-0 pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <div class="space-y-6 fade-up">
+            <span class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/5 px-3 py-1 text-[11px] font-medium tracking-wide text-emerald-700 dark:text-emerald-300">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              On the ground in disaster-hit communities
+            </span>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-slate-900 dark:text-slate-50">
+              Rapid relief and long-term support
+              <span class="text-primary-600 dark:text-primary-400">for families in crisis.</span>
+            </h1>
+
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-xl">
+              Relief Mission Foundation is a not-for-profit humanitarian organisation that mobilises volunteers, resources,
+              and local partners to provide emergency relief, education support, and sustainable livelihood programs.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="#donate" class="inline-flex items-center rounded-full bg-primary-600 text-white px-5 py-2.5 text-sm font-medium shadow-soft hover:bg-primary-700 active:scale-95 transition-all">
+                Donate Now
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 ml-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+              <a href="#programs" class="inline-flex items-center rounded-full border border-slate-300 dark:border-slate-600 px-4 py-2 text-xs sm:text-sm font-medium hover:border-primary-500 hover:text-primary-600 dark:hover:text-primary-400 transition-all">
+                Explore our programs
+              </a>
+            </div>
+
+            <div class="flex gap-6 items-center pt-2">
+              <div class="space-y-0.5">
+                <p class="text-lg sm:text-xl font-semibold text-slate-900 dark:text-slate-50">12,500+</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Individuals reached in the last year</p>
+              </div>
+              <div class="w-px h-10 bg-slate-200 dark:bg-slate-700"></div>
+              <div class="space-y-0.5">
+                <p class="text-lg sm:text-xl font-semibold text-slate-900 dark:text-slate-50">150+</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Active community volunteers</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative fade-up">
+            <div class="absolute -top-8 -left-8 w-40 h-40 rounded-full bg-primary-500/10 blur-2xl"></div>
+            <div class="absolute -bottom-8 -right-8 w-40 h-40 rounded-full bg-accent-500/10 blur-2xl"></div>
+
+            <div class="relative grid grid-cols-2 gap-4">
+              <div class="space-y-4">
+                <div class="h-40 sm:h-48 rounded-2xl overflow-hidden shadow-soft bg-slate-900/90 dark:bg-slate-900/80 glass flex items-end p-4">
+                  <div>
+                    <p class="text-xs text-emerald-200 uppercase tracking-wide">Emergency relief</p>
+                    <p class="text-sm font-semibold text-slate-50">Food & medical kits within 48 hours</p>
+                  </div>
+                </div>
+                <div class="h-32 sm:h-40 rounded-2xl overflow-hidden shadow-soft bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700/60 p-4 flex flex-col justify-between">
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Monthly giving circle</p>
+                  <p class="text-2xl font-semibold text-primary-600 dark:text-primary-400">₹750</p>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400">Feeds a family of four for 1 week.</p>
+                </div>
+              </div>
+              <div class="space-y-4 translate-y-6">
+                <div class="h-32 sm:h-40 rounded-2xl overflow-hidden shadow-soft bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-700/60 p-4 flex flex-col justify-between">
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Education bridge classes</p>
+                  <p class="text-sm font-medium text-slate-900 dark:text-slate-100">Re-enrolling children into school and preventing dropouts.</p>
+                </div>
+                <div class="h-40 sm:h-48 rounded-2xl overflow-hidden shadow-soft bg-gradient-to-br from-primary-600 to-accent-500 p-4 flex flex-col justify-between text-white">
+                  <div class="flex items-center justify-between text-xs">
+                    <span>Local partners</span>
+                    <span class="bg-white/15 rounded-full px-2 py-0.5">Across 3 states</span>
+                  </div>
+                  <p class="text-sm font-semibold">Safe water, hygiene kits, and livelihood training for women.</p>
+                  <div class="flex items-center gap-2 text-[11px]">
+                    <span class="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center">∞</span>
+                    <span>Impact that lasts beyond emergencies.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scrolling stats strip -->
+        <div class="border-y border-slate-200/70 dark:border-slate-800/80 bg-white/80 dark:bg-slate-950/80 backdrop-blur">
+          <div class="max-w-6xl mx-auto flex overflow-x-auto no-scrollbar text-xs sm:text-sm">
+            <div class="flex gap-8 sm:gap-12 px-4 sm:px-6 lg:px-8 py-3">
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-primary-500"></span>
+                <p><span class="font-semibold">Disaster relief</span> in flood & drought-affected regions.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-primary-500"></span>
+                <p><span class="font-semibold">Education kits</span> for children in informal settlements.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-primary-500"></span>
+                <p><span class="font-semibold">Women-led</span> livelihood and self-help groups.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="grid lg:grid-cols-[1.2fr,1fr] gap-10 lg:gap-16 items-start">
+          <div class="space-y-6 fade-up">
+            <p class="text-xs font-semibold tracking-[0.2em] uppercase text-primary-600 dark:text-primary-400">About us</p>
+            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">A volunteer-driven NGO focused on relief, recovery, and resilience.</h2>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+              Our teams work before, during, and after disasters to ensure that vulnerable families are not left behind.
+              We collaborate with community leaders, medical professionals, teachers, and youth volunteers to design solutions
+              that are locally rooted and sustainable.
+            </p>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+              From disaster relief to community kitchens, from bridge education to skills training, our programmes are built
+              on dignity, transparency, and accountability. Every rupee is tracked and reported back to donors.
+            </p>
+            <div class="grid sm:grid-cols-3 gap-4 text-sm">
+              <div class="rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-900 p-4 space-y-1">
+                <p class="text-xs text-slate-500 dark:text-slate-400">Years of service</p>
+                <p class="text-xl font-semibold">8+</p>
+              </div>
+              <div class="rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-900 p-4 space-y-1">
+                <p class="text-xs text-slate-500 dark:text-slate-400">Relief campaigns</p>
+                <p class="text-xl font-semibold">60+</p>
+              </div>
+              <div class="rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-900 p-4 space-y-1">
+                <p class="text-xs text-slate-500 dark:text-slate-400">Partner organisations</p>
+                <p class="text-xl font-semibold">25</p>
+              </div>
+            </div>
+          </div>
+          <div class="fade-up">
+            <div class="rounded-3xl border border-dashed border-primary-500/40 bg-primary-50/70 dark:bg-primary-950/40 dark:border-primary-400/40 p-6 space-y-4">
+              <h3 class="text-sm font-semibold text-primary-700 dark:text-primary-300">Our focus areas</h3>
+              <ul class="space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+                <li class="flex gap-3">
+                  <span class="mt-1 w-1.5 h-1.5 rounded-full bg-primary-500"></span>
+                  Emergency food, shelter, and medical support during disasters.
+                </li>
+                <li class="flex gap-3">
+                  <span class="mt-1 w-1.5 h-1.5 rounded-full bg-primary-500"></span>
+                  Education support, bridge classes, and school readiness for children.
+                </li>
+                <li class="flex gap-3">
+                  <span class="mt-1 w-1.5 h-1.5 rounded-full bg-primary-500"></span>
+                  Skills development and livelihood opportunities for women and youth.
+                </li>
+                <li class="flex gap-3">
+                  <span class="mt-1 w-1.5 h-1.5 rounded-full bg-primary-500"></span>
+                  Community health, hygiene, sanitation, and psychosocial support.
+                </li>
+              </ul>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">
+                This is a sample NGO website template created for academic / assignment purposes.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Programs -->
+      <section id="programs" class="bg-slate-900/95 dark:bg-black text-slate-50 py-14 sm:py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8 sm:mb-10 fade-up">
+            <div>
+              <p class="text-xs font-semibold tracking-[0.2em] uppercase text-emerald-400">Programs</p>
+              <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">What we do on the ground</h2>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 max-w-md">
+              Our programmes are designed in phases: rapid response, stabilisation, and long-term resilience building.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+            <article class="fade-up rounded-3xl border border-slate-700/70 bg-slate-900/80 p-5 flex flex-col justify-between">
+              <div class="space-y-3">
+                <div class="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 text-emerald-300 px-3 py-1 text-[11px]">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                  Disaster Response
+                </div>
+                <h3 class="text-lg font-semibold">Emergency Relief & Community Kitchens</h3>
+                <p class="text-xs sm:text-sm text-slate-300">
+                  Dry ration kits, cooked meals, hygiene kits, and medical support in coordination with local authorities and volunteers.
+                </p>
+              </div>
+              <ul class="mt-4 space-y-2 text-xs text-slate-300">
+                <li class="flex gap-2">
+                  <span>•</span> Rapid needs assessment within 24–48 hours.
+                </li>
+                <li class="flex gap-2">
+                  <span>•</span> Community kitchens led by local women.
+                </li>
+                <li class="flex gap-2">
+                  <span>•</span> Mobile medical and counselling camps.
+                </li>
+              </ul>
+            </article>
+
+            <article class="fade-up rounded-3xl border border-slate-700/70 bg-slate-900/80 p-5 flex flex-col justify-between delay-[80ms]">
+              <div class="space-y-3">
+                <div class="inline-flex items-center gap-2 rounded-full bg-sky-500/10 text-sky-300 px-3 py-1 text-[11px]">
+                  <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+                  Children & Education
+                </div>
+                <h3 class="text-lg font-semibold">Bridge Learning & After-School Support</h3>
+                <p class="text-xs sm:text-sm text-slate-300">
+                  Safe spaces for learning, remedial classes, art-based learning, and digital literacy to keep children in school.
+                </p>
+              </div>
+              <ul class="mt-4 space-y-2 text-xs text-slate-300">
+                <li class="flex gap-2">
+                  <span>•</span> Learning centres in informal settlements.
+                </li>
+                <li class="flex gap-2">
+                  <span>•</span> Basic stationery, uniforms, and school kits.
+                </li>
+                <li class="flex gap-2">
+                  <span>•</span> Parent engagement and counselling.
+                </li>
+              </ul>
+            </article>
+
+            <article class="fade-up rounded-3xl border border-slate-700/70 bg-slate-900/80 p-5 flex flex-col justify-between delay-[160ms]">
+              <div class="space-y-3">
+                <div class="inline-flex items-center gap-2 rounded-full bg-amber-500/10 text-amber-300 px-3 py-1 text-[11px]">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                  Livelihood & Skills
+                </div>
+                <h3 class="text-lg font-semibold">Women-led Livelihood & Self-Help Groups</h3>
+                <p class="text-xs sm:text-sm text-slate-300">
+                  Skills training, micro-enterprise support, and financial literacy sessions to build long-term resilience.
+                </p>
+              </div>
+              <ul class="mt-4 space-y-2 text-xs text-slate-300">
+                <li class="flex gap-2">
+                  <span>•</span> Tailoring, handicrafts, and food processing.
+                </li>
+                <li class="flex gap-2">
+                  <span>•</span> Market linkages and digital payments.
+                </li>
+                <li class="flex gap-2">
+                  <span>•</span> Savings and credit self-help groups.
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Impact -->
+      <section id="impact" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="grid lg:grid-cols-[1.1fr,1fr] gap-10 lg:gap-16 items-center">
+          <div class="space-y-6 fade-up">
+            <p class="text-xs font-semibold tracking-[0.2em] uppercase text-primary-600 dark:text-primary-400">Impact</p>
+            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">Your support is turning crises into stories of hope.</h2>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+              Each relief kit delivered, each class conducted, and each skill training batch is made possible through individual donors,
+              institutional partners, and hundreds of volunteers who give their time and energy.
+            </p>
+            <div class="grid sm:grid-cols-3 gap-4 text-sm">
+              <div class="rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-900 p-4">
+                <p class="text-xs text-slate-500 dark:text-slate-400">Families reached</p>
+                <p class="text-xl font-semibold">3,200+</p>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Floods, fires, and pandemic support.</p>
+              </div>
+              <div class="rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-900 p-4">
+                <p class="text-xs text-slate-500 dark:text-slate-400">Children in learning support</p>
+                <p class="text-xl font-semibold">780+</p>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Across community learning centres.</p>
+              </div>
+              <div class="rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-900 p-4">
+                <p class="text-xs text-slate-500 dark:text-slate-400">Women trained</p>
+                <p class="text-xl font-semibold">260+</p>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Livelihood and leadership training.</p>
+              </div>
+            </div>
+          </div>
+          <div class="fade-up">
+            <div class="rounded-3xl border border-slate-200/80 dark:border-slate-700/80 bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800 dark:from-slate-950 dark:to-slate-900 p-6 text-slate-50 shadow-soft">
+              <p class="text-xs text-slate-300 mb-4">Story of change</p>
+              <p class="text-sm sm:text-base leading-relaxed">
+                “When the floods washed away our small shop, we thought we would never recover. The relief kits helped us survive those weeks.
+                Through the women’s collective, I learned tailoring and basic bookkeeping. Today, I run a small stitching unit from my home
+                and also mentor other women in the neighbourhood.”
+              </p>
+              <p class="mt-4 text-xs font-medium text-emerald-300">– Saira, programme participant</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Volunteer -->
+      <section id="volunteer" class="bg-slate-100 dark:bg-slate-900/70 py-14 sm:py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <div class="fade-up space-y-6">
+            <p class="text-xs font-semibold tracking-[0.2em] uppercase text-primary-600 dark:text-primary-400">Volunteer</p>
+            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">Join a network of compassionate volunteers.</h2>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+              From packing relief kits to managing helplines, designing communication material, or teaching in community centres—
+              there is space for every skill and every schedule.
+            </p>
+            <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-200">
+              <li class="flex gap-2"><span>•</span> On-ground relief and community mobilisation.</li>
+              <li class="flex gap-2"><span>•</span> Teaching, mentoring, and language support.</li>
+              <li class="flex gap-2"><span>•</span> Design, media, and social media support.</li>
+            </ul>
+          </div>
+          <div class="fade-up">
+            <form class="rounded-3xl border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-950 p-6 space-y-4 shadow-soft">
+              <h3 class="text-base sm:text-lg font-semibold">Volunteer sign-up</h3>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div class="space-y-1 text-xs sm:text-sm">
+                  <label class="block text-slate-600 dark:text-slate-300">Full name</label>
+                  <input type="text" class="w-full rounded-xl border border-slate-300/80 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-900 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent" placeholder="Enter your name" />
+                </div>
+                <div class="space-y-1 text-xs sm:text-sm">
+                  <label class="block text-slate-600 dark:text-slate-300">Email</label>
+                  <input type="email" class="w-full rounded-xl border border-slate-300/80 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-900 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent" placeholder="you@example.com" />
+                </div>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div class="space-y-1 text-xs sm:text-sm">
+                  <label class="block text-slate-600 dark:text-slate-300">City</label>
+                  <input type="text" class="w-full rounded-xl border border-slate-300/80 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-900 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent" placeholder="Enter your city" />
+                </div>
+                <div class="space-y-1 text-xs sm:text-sm">
+                  <label class="block text-slate-600 dark:text-slate-300">How can you help?</label>
+                  <select class="w-full rounded-xl border border-slate-300/80 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-900 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                    <option>On-ground volunteering</option>
+                    <option>Teaching / mentoring</option>
+                    <option>Design / media</option>
+                    <option>Fundraising support</option>
+                  </select>
+                </div>
+              </div>
+              <div class="space-y-1 text-xs sm:text-sm">
+                <label class="block text-slate-600 dark:text-slate-300">Short message</label>
+                <textarea rows="3" class="w-full rounded-xl border border-slate-300/80 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-900 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent" placeholder="Tell us why you want to volunteer"></textarea>
+              </div>
+              <button type="button" class="w-full inline-flex items-center justify-center rounded-full bg-primary-600 text-white px-4 py-2.5 text-sm font-medium shadow-soft hover:bg-primary-700 active:scale-95 transition-all">
+                Submit interest
+              </button>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">
+                This form is for demo purposes only. Connect with your NGO team to link it to a real backend or Google Form.
+              </p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Donate & Contact -->
+      <section id="donate" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="grid lg:grid-cols-[1.1fr,1fr] gap-10 lg:gap-16 items-start">
+          <!-- Donate -->
+          <div class="space-y-6 fade-up">
+            <p class="text-xs font-semibold tracking-[0.2em] uppercase text-primary-600 dark:text-primary-400">Donate</p>
+            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">Support a relief kit, a child’s education, or a livelihood journey.</h2>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+              Choose a suggested amount or customise your contribution. Donations can be made via bank transfer, UPI, or cheque.
+            </p>
+
+            <div class="grid sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+              <button class="rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-900 p-3 flex flex-col items-start hover:border-primary-500 hover:shadow-soft transition-all">
+                <p class="text-xs text-slate-500 dark:text-slate-400">Relief kit</p>
+                <p class="text-lg font-semibold text-primary-600 dark:text-primary-400">₹750</p>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Dry ration & hygiene kit.</p>
+              </button>
+              <button class="rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-900 p-3 flex flex-col items-start hover:border-primary-500 hover:shadow-soft transition-all">
+                <p class="text-xs text-slate-500 dark:text-slate-400">Education support</p>
+                <p class="text-lg font-semibold text-primary-600 dark:text-primary-400">₹1,500</p>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">School kit & classes.</p>
+              </button>
+              <button class="rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-900 p-3 flex flex-col items-start hover:border-primary-500 hover:shadow-soft transition-all">
+                <p class="text-xs text-slate-500 dark:text-slate-400">Livelihood support</p>
+                <p class="text-lg font-semibold text-primary-600 dark:text-primary-400">₹3,000</p>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Training & starter kit.</p>
+              </button>
+            </div>
+
+            <div class="space-y-3 text-xs sm:text-sm">
+              <p class="font-medium text-slate-700 dark:text-slate-200">Sample bank details (replace with real NGO info):</p>
+              <div class="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-4 py-3 space-y-1">
+                <p>Account name: Relief Mission Foundation</p>
+                <p>Account number: 000000000000</p>
+                <p>IFSC: ABCD0123456</p>
+                <p>UPI: reliefmission@upi</p>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">
+                Replace these placeholders with your organisation’s verified donation details. Ensure compliance with your local regulations (for example, FCRA in India for foreign donations).
+              </p>
+            </div>
+          </div>
+
+          <!-- Contact -->
+          <div id="contact" class="fade-up">
+            <div class="rounded-3xl border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-950 p-6 space-y-4 shadow-soft">
+              <h3 class="text-base sm:text-lg font-semibold">Contact & office details</h3>
+              <div class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+                <p class="font-medium">Field office (example):</p>
+                <p>
+                  21, Community Relief Centre,<br />
+                  Near Riverbank Road,<br />
+                  City – 400 000, State, Country.
+                </p>
+                <p class="mt-2"><span class="font-medium">Phone:</span> +91-00000 00000</p>
+                <p><span class="font-medium">Email:</span> hello@reliefmission.org</p>
+              </div>
+              <div class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+                <p class="font-medium">Follow us</p>
+                <div class="flex gap-3">
+                  <span class="inline-flex items-center rounded-full border border-slate-300 dark:border-slate-700 px-3 py-1 text-[11px]">Instagram</span>
+                  <span class="inline-flex items-center rounded-full border border-slate-300 dark:border-slate-700 px-3 py-1 text-[11px]">Facebook</span>
+                  <span class="inline-flex items-center rounded-full border border-slate-300 dark:border-slate-700 px-3 py-1 text-[11px]">YouTube</span>
+                </div>
+              </div>
+              <div class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+                <p class="font-medium">Google Maps embed (optional)</p>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">
+                  You can embed a real Google Map iframe here with your NGO office location.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200/70 dark:border-slate-800/80 bg-slate-900 text-slate-300 text-xs sm:text-sm">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p>© <span id="yearSpan"></span> Relief Mission Foundation · For academic / demo use only.</p>
+        <p class="text-[11px] sm:text-xs text-slate-400">
+          Built with HTML, Tailwind CSS, and vanilla JavaScript · Dark / light theme toggle enabled.
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Main script -->
+  <script src="assets/script.js"></script>
+</body>
+</html>

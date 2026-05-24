@@ -1,0 +1,22 @@
+/* Global styles reset */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+/* Kill the mysterious blue glow from the injected shadow host */
+#preact-border-shadow-host {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}

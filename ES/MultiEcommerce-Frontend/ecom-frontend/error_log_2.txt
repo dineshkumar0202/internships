@@ -1,0 +1,13 @@
+﻿src/Components/SpecifiedComponents/Admin/AdminCharts.tsx(4,27): error TS2307: Cannot find module '../../Data/store' or its corresponding type declarations.
+src/Components/SpecifiedComponents/Admin/AdminCharts.tsx(5,26): error TS2307: Cannot find module '../../Data/mockData' or its corresponding type declarations.
+src/Components/SpecifiedComponents/Admin/AdminCharts.tsx(13,32): error TS7006: Parameter 'p' implicitly has an 'any' type.
+src/Components/SpecifiedComponents/Admin/AdminCharts.tsx(18,27): error TS7006: Parameter 'o' implicitly has an 'any' type.
+src/Components/SpecifiedComponents/Admin/AdminDashboard.tsx(4,49): error TS2307: Cannot find module '../../Data/store' or its corresponding type declarations.
+src/Components/SpecifiedComponents/Admin/AdminDashboard.tsx(5,26): error TS2307: Cannot find module '../../Data/mockData' or its corresponding type declarations.
+src/Components/SpecifiedComponents/Admin/AdminDashboard.tsx(12,39): error TS7006: Parameter 'a' implicitly has an 'any' type.
+src/Components/SpecifiedComponents/Admin/AdminDashboard.tsx(12,42): error TS7006: Parameter 'b' implicitly has an 'any' type.
+src/Components/SpecifiedComponents/Admin/AdminOrders.tsx(4,34): error TS2307: Cannot find module '../../Data/store' or its corresponding type declarations.
+src/Components/SpecifiedComponents/Admin/AdminOrders.tsx(19,23): error TS7006: Parameter 'o' implicitly has an 'any' type.
+src/Components/SpecifiedComponents/Admin/AdminProducts.tsx(4,26): error TS2307: Cannot find module '../../Data/mockData' or its corresponding type declarations.
+src/Components/SpecifiedComponents/Admin/AdminProducts.tsx(15,26): error TS7006: Parameter 'p' implicitly has an 'any' type.
+src/Components/SpecifiedComponents/Admin/AdminUsers.tsx(4,29): error TS2307: Cannot find module '../../Config/auth' or its corresponding type declarations.
